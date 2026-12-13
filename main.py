@@ -43,6 +43,10 @@ def audit_invite(line: str) -> list[str]:
         flags.append("must close on the dreaded 'quick chat?' invite")
     if "you" not in lowered or " I " not in line:
         flags.append("needs both the boss (you) and the victim (I)")
+    if "  " in line or line != line.strip():
+        flags.append("double spaces look like a draft, not a send")
+    if not 15 <= len(line.split()) <= 35:
+        flags.append("too terse to sting or too long to land in one read")
     return flags
 
 
